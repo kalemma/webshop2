@@ -63,6 +63,14 @@ namespace webshop2.Data
             .OnDelete(DeleteBehavior.Cascade);
 
             // Book - Author many-to-many
+            modelBuilder.Entity<Book>()
+            .HasMany(b => b.Authors)
+            .WithMany(a => a.Books)
+            .UsingEntity<Dictionary<string, object>>(
+                "AuthorBook",
+                j => j.HasOne<Author>().WithMany().HasForeignKey("AuthorsAuthorId").OnDelete(DeleteBehavior.Restrict),
+                j => j.HasOne<Book>().WithMany().HasForeignKey("BooksBookId").OnDelete(DeleteBehavior.Cascade),
+                j => j.ToTable("AuthorBook"));
 
             // Book - Category many-to-one, if a Category is deleted, its books are not deleted
             modelBuilder.Entity<Book>()
@@ -72,10 +80,12 @@ namespace webshop2.Data
             .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Book>()
-            .Property(b => b.Price);
+            .Property(b => b.Price)
+            .HasColumnType("decimal(18,2)");
 
             modelBuilder.Entity<Order>()
-            .Property(o => o.TotalAmount);
+            .Property(o => o.TotalAmount)
+            .HasColumnType("decimal(18,2)");
 
             modelBuilder.Entity<Category>().HasData(
                 new Category { Id = 1, Name = "Fiction" },
