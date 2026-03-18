@@ -1,4 +1,4 @@
-html, body {
+/*html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
@@ -57,4 +57,27 @@ h1:focus {
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
     text-align: start;
+}*/
+
+:root {
+    --cream: #F5F0E8;
+    --ink: #1C1812;
+    --rust: #B85C38;
+    --sepia: #8B6F47;
+    --muted: #D4C9B0;
+    --light: #FAF7F2;
+    --rust-light: #F2E4DA;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
 }

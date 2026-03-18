@@ -1,30 +1,26 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">webshop2</a>
+﻿<nav>
+    <a class="logo" href="index.html">Fo<span>l</span>io</a>
+    <ul class="nav-links">
+        <li><a href="/">Sortiment</a></li>
+        <li><a href="checkout">Kasse</a></li>
+        <li><a href="statistics">Statistik</a></li>
+        <li><a href="login">Konto</a></li>
+    </ul>
+    <div class="nav-right">
+        <a class="cart-btn" href="cart">
+            🛒 Warenkorb
+            <span class="cart-badge">3</span>
+        </a>
+        <button class="hamburger" onclick="toggleMenu()" aria-label="Menü">
+            <span></span><span></span><span></span>
+        </button>
     </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Sortiment</a>
+    <a href="cart.html">Warenkorb</a>
+    <a href="checkout.html">Kasse</a>
+    <a href="statistics.html">Statistik</a>
+    <a href="login.html">Konto</a>
 </div>
-
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
-
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="nav flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
-            </NavLink>
-        </div>
-    </nav>
-</div>
-

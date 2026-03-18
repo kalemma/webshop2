@@ -1,7 +1,62 @@
 ﻿@page "/"
+@using webshop2.Models
+@using webshop2.Services.Books
+@inject IBookService BookService
 
 <PageTitle>Home</PageTitle>
 
-<h1>Hello, world!</h1>
+<div class="filter-bar">
+    <label>Genre</label>
+    <select>
+        <option value="">Alle</option>
+        <option>Roman</option>
+        <option>Sachbuch</option>
+        <option>Krimi</option>
+        <option>Lyrik</option>
+        <option>Kinder</option>
+    </select>
+    <label>Sortierung</label>
+    <select>
+        <option>Neuheiten</option>
+        <option>Preis aufsteigend</option>
+        <option>Preis absteigend</option>
+        <option>Beliebtheit</option>
+    </select>
+    <div class="search-wrap">
+        <input type="text" placeholder="Titel oder Autor suchen …">
+    </div>
+</div>
 
-Welcome to your new app.
+    <h2 class="section-title">Unser Sortiment</h2>
+    <div class="product-grid">
+
+        <!-- Karte 1 -->
+        <div class="product-card" onclick="location.href='product.html'">
+            <div class="book-cover">
+                <div class="cover-placeholder" style="background: #4A3728;">
+                    <span style="font-size:2rem">📖</span>
+                    Der Zauberberg
+                </div>
+            </div>
+            <div class="card-body">
+                <h3>Der Zauberberg</h3>
+                <div class="author">Thomas Mann</div>
+                <span class="genre-tag">Roman</span>
+            </div>
+            <div class="card-footer">
+                <span class="price">€ 14,90</span>
+                <button class="add-btn">+ Warenkorb</button>
+            </div>
+        </div>
+    </div>
+
+@code{
+    private List<Book> books = new List<Book>();
+    int count = 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        books = await BookService.GetAllBooksAsync();
+        count = books.Count;
+    }
+}

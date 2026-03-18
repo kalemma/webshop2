@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using webshop2.Components;
 using webshop2.Data;
+using webshop2.Services.Books;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,9 +16,13 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<MyDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+
+builder.Services.AddScoped<IBookService, BookService>();
+
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
 
 var app = builder.Build();
 
