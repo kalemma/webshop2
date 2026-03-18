@@ -30,24 +30,26 @@
     <h2 class="section-title">Unser Sortiment</h2>
     <div class="product-grid">
 
-        <!-- Karte 1 -->
-        <div class="product-card" onclick="location.href='product.html'">
+    @foreach (var book in books)
+    {
+        // onclick navigate to book detail page with book id as parameter
+        <a href="bookDetail/@book.Id" class="product-card">
             <div class="book-cover">
-                <div class="cover-placeholder" style="background: #4A3728;">
-                    <span style="font-size:2rem">📖</span>
-                    Der Zauberberg
+                <div class="cover-placeholder">
+                    <img src="@book.ImagePath"/>
                 </div>
             </div>
             <div class="card-body">
-                <h3>Der Zauberberg</h3>
-                <div class="author">Thomas Mann</div>
-                <span class="genre-tag">Roman</span>
+                <h3>@book.Title</h3>
+                <div class="author">@(@book.Authors.Any() ? @book.Authors.First().FirstName + @book.Authors.First().LastName : "-")</div>
+                <span class="genre-tag">@book.Category.Name</span>
             </div>
             <div class="card-footer">
-                <span class="price">€ 14,90</span>
+                <span class="price">€ @book.Price</span>
                 <button class="add-btn">+ Warenkorb</button>
             </div>
-        </div>
+        </a>
+    }
     </div>
 
 @code{
@@ -57,6 +59,6 @@
     protected override async Task OnInitializedAsync()
     {
         books = await BookService.GetAllBooksAsync();
-        count = books.Count;
+        count = books.Count();
     }
 }

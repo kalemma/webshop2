@@ -13,7 +13,7 @@ namespace webshop2.Services.Books
         }
 
         /// <summary>
-        /// Retrieves all books from the database, including their associated authors and categories, and returns them as a list.
+        /// inheritdoc
         /// </summary>
         /// <returns></returns>
         public async Task<List<Book>> GetAllBooksAsync()

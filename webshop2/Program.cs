@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using webshop2.Components;
 using webshop2.Data;
 using webshop2.Services.Books;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,7 +17,9 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<MyDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-
+//Transient objects are always different; a new instance is provided to every controller and every service.
+//Scoped objects are the same within a request, but different across different requests.
+//Singleton objects are the same for every object and every request.
 builder.Services.AddScoped<IBookService, BookService>();
 
 // Add services to the container.

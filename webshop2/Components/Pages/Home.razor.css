@@ -101,6 +101,8 @@ main {
     overflow: hidden;
     transition: transform 0.2s, box-shadow 0.2s;
     cursor: pointer;
+    text-decoration: none;
+    color: var(--ink);
 }
 
     .product-card:hover {
