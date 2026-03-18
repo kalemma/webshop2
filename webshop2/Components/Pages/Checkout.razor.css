@@ -1,0 +1,347 @@
+﻿.page-wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 2rem;
+    align-items: start;
+}
+
+.form-section {
+    background: var(--light);
+    border: 1px solid var(--muted);
+    border-radius: 3px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+    .form-section h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.2rem;
+        margin-bottom: 1.2rem;
+        padding-bottom: 0.7rem;
+        border-bottom: 1px solid var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+    .form-row.full {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row.triple {
+        grid-template-columns: 2fr 1fr 1fr;
+    }
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+    .field label {
+        font-size: 0.78rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--sepia);
+    }
+
+    .field input, .field select, .field InputText {
+        border: 1px solid var(--muted);
+        background: var(--cream);
+        padding: 0.6rem 0.8rem;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.9rem;
+        color: var(--ink);
+        border-radius: 2px;
+        outline: none;
+        transition: border-color 0.2s;
+    }
+
+        .field input:focus, .field select:focus {
+            border-color: var(--rust);
+        }
+
+.same-addr {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--sepia);
+    margin-bottom: 1rem;
+    cursor: pointer;
+}
+
+    .same-addr input[type=checkbox] {
+        accent-color: var(--rust);
+        width: 16px;
+        height: 16px;
+    }
+
+/* Payment */
+.payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.payment-option {
+    border: 1px solid var(--muted);
+    border-radius: 2px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+    .payment-option:hover {
+        border-color: var(--rust);
+        background: var(--rust-light);
+    }
+
+    .payment-option input[type=radio] {
+        accent-color: var(--rust);
+    }
+
+    .payment-option.selected {
+        border-color: var(--rust);
+        background: var(--rust-light);
+    }
+
+.payment-icon {
+    font-size: 1.4rem;
+}
+
+.payment-label strong {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.payment-label small {
+    color: var(--sepia);
+    font-size: 0.78rem;
+}
+
+/* Credit card fields */
+.cc-fields {
+    display: none;
+    padding: 1rem 0 0;
+}
+
+    .cc-fields.visible {
+        display: block;
+    }
+
+/* Order summary */
+.order-summary {
+    background: var(--light);
+    border: 1px solid var(--muted);
+    border-radius: 3px;
+    padding: 1.5rem;
+    position: sticky;
+    top: 84px;
+}
+
+    .order-summary h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        padding-bottom: 0.7rem;
+        border-bottom: 1px solid var(--muted);
+    }
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+    font-size: 0.85rem;
+}
+
+    .order-item .oi-title {
+        color: var(--ink);
+    }
+
+    .order-item .oi-price {
+        color: var(--sepia);
+    }
+
+.sum-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.35rem 0;
+    font-size: 0.85rem;
+    color: var(--sepia);
+}
+
+    .sum-row.total {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.1rem;
+        color: var(--ink);
+        margin-top: 0.7rem;
+        padding-top: 0.7rem;
+        border-top: 1px solid var(--muted);
+    }
+
+.divider {
+    height: 1px;
+    background: var(--muted);
+    margin: 0.8rem 0;
+}
+
+.order-btn {
+    display: block;
+    width: 100%;
+    background: var(--rust);
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    margin-top: 1.2rem;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+    .order-btn:hover {
+        background: #9e4a2a;
+    }
+
+.legal-note {
+    font-size: 0.72rem;
+    color: var(--sepia);
+    text-align: center;
+    margin-top: 0.8rem;
+    line-height: 1.5;
+}
+
+/* Confirmation overlay */
+.confirm-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(28,24,18,0.7);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+}
+
+    .confirm-overlay.show {
+        display: flex;
+    }
+
+.confirm-box {
+    background: var(--cream);
+    border-radius: 4px;
+    padding: 3rem;
+    text-align: center;
+    max-width: 400px;
+}
+
+    .confirm-box .check {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .confirm-box h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.6rem;
+        margin-bottom: 0.8rem;
+    }
+
+    .confirm-box p {
+        color: var(--sepia);
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .confirm-box a {
+        background: var(--rust);
+        color: white;
+        text-decoration: none;
+        padding: 0.8rem 1.8rem;
+        border-radius: 2px;
+        font-size: 0.9rem;
+    }
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .mobile-menu {
+        display: none;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--ink);
+        padding: 1.5rem 2rem;
+        z-index: 99;
+        flex-direction: column;
+        gap: 1.2rem;
+    }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .order-summary {
+        position: static;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+        .form-row.triple {
+            grid-template-columns: 1fr;
+        }
+
+    .steps {
+        gap: 0;
+    }
+
+    .step-sep {
+        width: 20px;
+    }
+}
