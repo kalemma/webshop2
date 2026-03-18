@@ -36,10 +36,10 @@
 
         <div class="cart-summary">
             <h3>Zusammenfassung</h3>
-            <div class="sum-row"><span class="label">Zwischensumme</span><span>€ @grandTotal</span></div>
+            <div class="sum-row"><span class="label">Zwischensumme</span><span>€ @booksTotal</span></div>
             <div class="sum-row"><span class="label">Versand</span><span>Kostenlos</span></div>
-            <div class="sum-row"><span class="label">MwSt. (10%)</span><span>€ @mwst</span></div>
-            <div class="sum-row total"><span>Gesamt</span><span>€ @(grandTotal+mwst)</span></div>
+            <div class="sum-row"><span class="label">MwSt. (10%)</span><span>€ @mwst.ToString("F2")</span></div>
+            <div class="sum-row total"><span>Gesamt</span><span>€ @grandTotal.ToString("F2")</span></div>
             <a class="checkout-btn" href="checkout">Zur Kasse →</a>
             <a class="continue-link" href="/">← Weiter einkaufen</a>
         </div>
@@ -50,6 +50,7 @@
     public List<CartItem>? cartItems;
     decimal grandTotal;
     decimal mwst;
+    decimal booksTotal;
 
     protected override async Task OnInitializedAsync()
     {
@@ -60,8 +61,9 @@
     async Task LoadCart()
     {
         cartItems = await CartService.GetCartItemsAsync();
-        grandTotal = cartItems.Sum(i => i.Total);
-        mwst = (grandTotal / 100) * 10;
+        booksTotal = cartItems.Sum(i => i.Total);
+        mwst = (booksTotal / 100) * 10;
+        grandTotal = booksTotal + mwst;
         StateHasChanged();
     }
     void Refresh() => InvokeAsync(LoadCart);

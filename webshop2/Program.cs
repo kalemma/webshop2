@@ -1,8 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using webshop2.Components;
 using webshop2.Data;
+using webshop2.Services.Accounts;
+using webshop2.Services.Addresses;
 using webshop2.Services.Books;
 using webshop2.Services.Cart;
+using webshop2.Services.Orders;
 using webshop2.Services.Session;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
@@ -22,8 +25,11 @@ builder.Services.AddDbContext<MyDbContext>(options =>
 //Transient objects are always different; a new instance is provided to every controller and every service.
 //Scoped objects are the same within a request, but different across different requests.
 //Singleton objects are the same for every object and every request.
+builder.Services.AddScoped<IAccountService, AccountService>();
+builder.Services.AddScoped<IAddressService, AddressService>();
 builder.Services.AddScoped<IBookService, BookService>();
 builder.Services.AddScoped<ICartService, CartService>();
+builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<SessionService>();
 
 builder.Services.AddHttpContextAccessor();

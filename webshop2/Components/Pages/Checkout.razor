@@ -1,7 +1,13 @@
 ﻿@page "/checkout"
 @using webshop2.Models
 @using webshop2.Services.Cart
+@using webshop2.Services.Accounts
+@using webshop2.Services.Addresses
+@using webshop2.Services.Orders
 @inject ICartService CartService
+@inject IAccountService AccountService
+@inject IAddressService AddressService
+@inject IOrderService OrderService
 
 <div class="page-wrap">
     <h1 class="page-title">Kasse</h1>
@@ -21,16 +27,16 @@
             <div class="form-section">
                 <h2>Rechnungsadresse</h2>
                 <div class="form-row">
-                    <div class="field"><label>Vorname*</label><input type="text" placeholder="Anna"></div>
-                    <div class="field"><label>Nachname*</label><input type="text" placeholder="Muster"></div>
+                    <div class="field"><label>Vorname*</label><input @bind-value="firstName" type="text" placeholder="Anna"></div>
+                    <div class="field"><label>Nachname*</label><input @bind-value="lastName" type="text" placeholder="Muster"></div>
                 </div>
                 <div class="form-row">
-                    <div class="field"><label>Straße*</label><input type="text" placeholder="Musterstraße"></div>
-                    <div class="field"><label>Hausnummer*</label><input type="text" placeholder="12"></div>
+                    <div class="field"><label>Straße*</label><input @bind-value="street" type="text" placeholder="Musterstraße"></div>
+                    <div class="field"><label>Hausnummer*</label><input @bind-value="houseNumber" type="text" placeholder="12"></div>
                 </div>
                 <div class="form-row triple">
-                    <div class="field"><label>Ort*</label><input type="text" placeholder="Wien"></div>
-                    <div class="field"><label>PLZ*</label><input type="text" placeholder="1010"></div>
+                    <div class="field"><label>Ort*</label><input @bind-value="city" type="text" placeholder="Wien"></div>
+                    <div class="field"><label>PLZ*</label><input @bind-value="postalCode" type="text" placeholder="1010"></div>
                     <div class="field">
                         <label>Land*</label>
                         <select>
@@ -118,7 +124,7 @@
             <div class="sum-row"><span>Versand</span><span>Kostenlos</span></div>
             <div class="sum-row"><span>MwSt. (10%)</span><span>€ @mwst.ToString("F2")</span></div>
             <div class="sum-row total"><span>Gesamt</span><span>€ @totalAmount.ToString("F2")</span></div>
-            <button class="order-btn" onclick="placeOrder()">Jetzt bestellen →</button>
+            <button class="order-btn" @onclick="PlaceOrder">Jetzt bestellen →</button>
             <p class="legal-note">Mit der Bestellung stimmen Sie unseren AGB und der Datenschutzerklärung zu.</p>
         </div>
     </div>
@@ -150,6 +156,10 @@
     bool showDelivery = false;
     bool showCreditCard = false;
 
+    //
+    bool ok = true;
+    string msg;
+
     protected override async Task OnInitializedAsync()
     {
         cartItems = CartService.GetCartItemsAsync().Result;
@@ -172,5 +182,82 @@
         {
             showCreditCard = true;
         }
+    }
+    public async Task PlaceOrder()
+    {
+        if (ValidateForm())
+        {
+            Account guestAcc = CreateNewGuestAccount();
+
+            // order
+            var newOrder = new Order
+            {
+                TotalAmount = totalAmount,
+                OrderDate = DateTime.Now,
+                AccountId = guestAcc.Id
+            };
+            await OrderService.CreateOrderAsync(newOrder);
+
+            // Address
+            newAdress = new Address
+            {
+                Street = street,
+                HouseNumber = houseNumber,
+                PostalCode = postalCode,
+                City = city,
+                Country = country,
+                AccountId = guestAcc.Id
+            };
+            await AddressService.AddAddressAsync(newAdress);
+        }   
+    }
+
+    /// <summary>
+    /// Validates the form fields for contact information and billing address. Sets an error message if any required fields are missing.
+    /// </summary>
+    /// <returns></returns>
+    public bool ValidateForm()
+    {
+        // Kontaktdaten
+        if (email == null || email == "")
+        {
+            ok = false;
+            msg = "Bitte füllen Sie Ihre Kontaktdaten vollständig aus!";
+        }
+        // Rechnungsadresse
+        if ((firstName == null || firstName == "") ||
+            (lastName == null || lastName == "") ||
+            (street == null || street == "") ||
+            (houseNumber == null || houseNumber == "") ||
+            (postalCode == null || postalCode == "") ||
+            (city == null || city == ""))
+        {
+            ok = false;
+            msg = "Bitte füllen Sie die Daten Ihrer Rechnungsadresse vollständig aus!";
+        }
+        return ok;
+    }
+
+    /// <summary>
+    /// Creates a new guest account with the provided first name, last name and email.
+    /// </summary>
+    /// <returns></returns>
+    public Account CreateNewGuestAccount()
+    {
+        var newAcc = new Account
+        {
+            FirstName = firstName,
+            LastName = lastName,
+            Email = email,
+            CreatedAt = DateTime.Now,
+            RoleId = 3 // guest role
+        };
+        AccountService.CreateGuestAccount(newAcc);
+        return AccountService.GetAccountByEmailAsync(email);
+    }
+
+    public Account GetAccountByEmail()
+    {
+        return AccountService.GetAccountByEmailAsync(email);
     }
 }
