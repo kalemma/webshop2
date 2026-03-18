@@ -1,0 +1,66 @@
+﻿@page "/bookDetail/{id:int}"
+@using webshop2.Models
+@using webshop2.Services.Books
+@inject IBookService BookService
+
+
+<div class="product-page">
+    <div class="cover-box">
+    <a class="back-link" href="/">Zurück zum Sortiment</a>
+        <div class="cover-img">
+            <img class="img-self" src="@book.ImagePath"/>
+        </div>
+    </div>
+
+    <div class="product-info">
+        <h1>@book.Title</h1>
+        <div class="by-author">@(@book.Authors.Any() ? "von " + @book.Authors.First().FirstName + @book.Authors.First().LastName : "-")</div>
+        
+        <div class="meta-chips">
+            <span class="chip category">@book.Category.Name</span>
+            <span class="chip">@book.Language</span>
+        </div>
+        <p class="desc">@book.Description</p>
+
+        <div class="properties">
+            <h3>Produkteigenschaften</h3>
+            <div class="prop-row">
+                <span class="label">Erscheinungsdatum</span>
+                <span class="value">@book.PublicationDate</span>
+            </div>
+            <div class="prop-row">
+                <span class="label">ISBN</span>
+                <span class="value">@book.ISBN</span>
+            </div>
+            <div class="prop-row">
+                <span class="label">Seiten</span>
+                <span class="value">@book.Pages</span>
+            </div>
+        </div>
+
+        <div class="buy-box">
+            <span class="big-price">€ @book.Price</span>
+            <div class="qty-row">
+                <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                <span class="qty-val" id="qty">1</span>
+                <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+            <button class="add-cart-big" onclick="alert('Zum Warenkorb hinzugefügt!')">
+                In den Warenkorb
+            </button>
+        </div>
+    </div>
+</div>
+
+
+@code {
+    [Parameter]
+    public int id { get; set; }
+
+    Book book;
+
+    protected override async Task OnInitializedAsync()
+    {
+        book = await BookService.GetBookByIdAsync(id);
+    }
+}

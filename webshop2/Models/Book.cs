@@ -14,6 +14,7 @@ namespace webshop2.Models
         [RegularExpression(@"^(?=(?:\D*\d){10}(?:(?:\D*\d){3})?$)[\d-]+$")]
         public string ISBN { get; set; }
         public int CategoryId { get; set; }
+        public string Language {  get; set; }
 
         // relations
         public Category Category { get; set; } = null!;

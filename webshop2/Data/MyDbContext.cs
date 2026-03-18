@@ -104,11 +104,11 @@ namespace webshop2.Data
             );
 
             modelBuilder.Entity<Book>().HasData(
-                new Book { Id = 1, Title = "The Great Gatsby", Pages = 180, Description = "A novel by F. Scott Fitzgerald", ImagePath = "/img/the-great-gatsby.jpg", PublicationDate = new DateTime(1925, 4, 10), Price = 10.99m, ISBN = "123-4-56-789011-9", CategoryId = 1 },
-                new Book { Id = 2, Title = "A Brief History of Time", Pages = 256, Description = "A book by Stephen Hawking", ImagePath = "/img/ABriefHistoryOfTime.jpg", PublicationDate = new DateTime(1988, 3, 1), Price = 15.99m, ISBN = "234-5-67-890176-7", CategoryId = 3 },
-                new Book { Id = 3, Title = "Der Nachbar", Pages = 200, Description = "Ein Roman von Max Mustermann", ImagePath = "/img/DerNachbar.jpg", PublicationDate = new DateTime(2020, 1, 1), Price = 12.99m, ISBN = "234-5-65-890176-7", CategoryId = 1 },
-                new Book { Id = 4, Title = "Die Geschichte der Welt", Pages = 300, Description = "Ein Buch von Anna Beispiel", ImagePath = "/img/geschichte-der-welt.jpg", PublicationDate = new DateTime(2018, 5, 15), Price = 18.99m, ISBN = "234-5-67-896176-7", CategoryId = 4 },
-                new Book { Id = 5, Title = "Die Biografie von Max Mustermann", Pages = 250, Description = "Ein Buch von Sarah Beispiel", ImagePath = "img/BookCoverDefault.jpg", PublicationDate = new DateTime(2019, 10, 20), Price = 14.99m, ISBN = "234-5-67-860176-9", CategoryId = 5 }
+                new Book { Id = 1, Title = "The Great Gatsby", Pages = 180, Description = "A novel by F. Scott Fitzgerald", ImagePath = "/img/the-great-gatsby.jpg", PublicationDate = new DateTime(1925, 4, 10), Price = 10.99m, ISBN = "123-4-56-789011-9", CategoryId = 1, Language="Deutsch" },
+                new Book { Id = 2, Title = "A Brief History of Time", Pages = 256, Description = "A book by Stephen Hawking", ImagePath = "/img/ABriefHistoryOfTime.jpg", PublicationDate = new DateTime(1988, 3, 1), Price = 15.99m, ISBN = "234-5-67-890176-7", CategoryId = 3, Language = "Deutsch" },
+                new Book { Id = 3, Title = "Der Nachbar", Pages = 200, Description = "Ein Roman von Max Mustermann", ImagePath = "/img/DerNachbar.jpg", PublicationDate = new DateTime(2020, 1, 1), Price = 12.99m, ISBN = "234-5-65-890176-7", CategoryId = 1, Language = "Deutsch" },
+                new Book { Id = 4, Title = "Die Geschichte der Welt", Pages = 300, Description = "Ein Buch von Anna Beispiel", ImagePath = "/img/geschichte-der-welt.jpg", PublicationDate = new DateTime(2018, 5, 15), Price = 18.99m, ISBN = "234-5-67-896176-7", CategoryId = 4 , Language = "Deutsch" },
+                new Book { Id = 5, Title = "Die Biografie von Max Mustermann", Pages = 250, Description = "Ein Buch von Sarah Beispiel", ImagePath = "img/BookCoverDefault.jpg", PublicationDate = new DateTime(2019, 10, 20), Price = 14.99m, ISBN = "234-5-67-860176-9", CategoryId = 5 , Language = "Deutsch" }
                 );
 
             base.OnModelCreating(modelBuilder);
