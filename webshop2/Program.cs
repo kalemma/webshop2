@@ -22,6 +22,8 @@ builder.Services.AddDbContext<MyDbContext>(options =>
 //Singleton objects are the same for every object and every request.
 builder.Services.AddScoped<IBookService, BookService>();
 
+builder.Services.AddHttpContextAccessor();
+
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
