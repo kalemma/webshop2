@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using webshop2.Components;
 using webshop2.Data;
 using webshop2.Services.Books;
+using webshop2.Services.Cart;
+using webshop2.Services.Session;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -21,6 +23,8 @@ builder.Services.AddDbContext<MyDbContext>(options =>
 //Scoped objects are the same within a request, but different across different requests.
 //Singleton objects are the same for every object and every request.
 builder.Services.AddScoped<IBookService, BookService>();
+builder.Services.AddScoped<ICartService, CartService>();
+builder.Services.AddScoped<SessionService>();
 
 builder.Services.AddHttpContextAccessor();
 

@@ -1,8 +1,11 @@
 ﻿@page "/bookDetail/{id:int}"
 @using webshop2.Models
 @using webshop2.Services.Books
+@using webshop2.Services.Cart
 @inject IBookService BookService
+@inject ICartService CartService
 
+@rendermode InteractiveServer
 
 <div class="product-page">
     <div class="cover-box">
@@ -40,7 +43,7 @@
 
         <div class="buy-box">
             <span class="big-price">€ @book.Price</span>
-            <button class="add-cart-big" onclick="alert('Zum Warenkorb hinzugefügt!')">
+            <button class="add-cart-big" @onclick="AddToCart">
                 In den Warenkorb
             </button>
         </div>
@@ -52,10 +55,19 @@
     [Parameter]
     public int id { get; set; }
 
-    Book book;
+    public Book book;
 
     protected override async Task OnInitializedAsync()
     {
         book = await BookService.GetBookByIdAsync(id);
+    }
+
+    /// <summary>
+    /// Calls CartService AddToCartAsync function to add current item to cart.
+    /// </summary>
+    /// <returns></returns>
+    public async Task AddToCart()
+    {
+        await CartService.AddToCartAsync(book.Id, book.Title, book.Price);
     }
 }
