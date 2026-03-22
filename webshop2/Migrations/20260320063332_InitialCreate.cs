@@ -83,7 +83,8 @@ namespace webshop2.Migrations
                     PublicationDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Price = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     ISBN = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    CategoryId = table.Column<int>(type: "int", nullable: false)
+                    CategoryId = table.Column<int>(type: "int", nullable: false),
+                    Language = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -254,14 +255,14 @@ namespace webshop2.Migrations
 
             migrationBuilder.InsertData(
                 table: "Books",
-                columns: new[] { "Id", "CategoryId", "Description", "ISBN", "ImagePath", "Pages", "Price", "PublicationDate", "Title" },
+                columns: new[] { "Id", "CategoryId", "Description", "ISBN", "ImagePath", "Language", "Pages", "Price", "PublicationDate", "Title" },
                 values: new object[,]
                 {
-                    { 1, 1, "A novel by F. Scott Fitzgerald", "123-4-56-789011-9", "/img/the-great-gatsby.jpg", 180, 10.99m, new DateTime(1925, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), "The Great Gatsby" },
-                    { 2, 3, "A book by Stephen Hawking", "234-5-67-890176-7", "/img/ABriefHistoryOfTime.jpg", 256, 15.99m, new DateTime(1988, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "A Brief History of Time" },
-                    { 3, 1, "Ein Roman von Max Mustermann", "234-5-65-890176-7", "/img/DerNachbar.jpg", 200, 12.99m, new DateTime(2020, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Der Nachbar" },
-                    { 4, 4, "Ein Buch von Anna Beispiel", "234-5-67-896176-7", "/img/geschichte-der-welt.jpg", 300, 18.99m, new DateTime(2018, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified), "Die Geschichte der Welt" },
-                    { 5, 5, "Ein Buch von Sarah Beispiel", "234-5-67-860176-9", "img/BookCoverDefault.jpg", 250, 14.99m, new DateTime(2019, 10, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), "Die Biografie von Max Mustermann" }
+                    { 1, 1, "A novel by F. Scott Fitzgerald", "123-4-56-789011-9", "/img/the-great-gatsby.jpg", "Deutsch", 180, 10.99m, new DateTime(1925, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), "The Great Gatsby" },
+                    { 2, 3, "A book by Stephen Hawking", "234-5-67-890176-7", "/img/ABriefHistoryOfTime.jpg", "Deutsch", 256, 15.99m, new DateTime(1988, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "A Brief History of Time" },
+                    { 3, 1, "Ein Roman von Max Mustermann", "234-5-65-890176-7", "/img/DerNachbar.jpg", "Deutsch", 200, 12.99m, new DateTime(2020, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Der Nachbar" },
+                    { 4, 4, "Ein Buch von Anna Beispiel", "234-5-67-896176-7", "/img/geschichte-der-welt.jpg", "Deutsch", 300, 18.99m, new DateTime(2018, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified), "Die Geschichte der Welt" },
+                    { 5, 5, "Ein Buch von Sarah Beispiel", "234-5-67-860176-9", "img/BookCoverDefault.jpg", "Deutsch", 250, 14.99m, new DateTime(2019, 10, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), "Die Biografie von Max Mustermann" }
                 });
 
             migrationBuilder.CreateIndex(

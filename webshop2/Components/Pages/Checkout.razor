@@ -172,6 +172,7 @@
     {
         showDelivery = !showDelivery;
     }
+
     public void SelectPayment(string type)
     {
         if (type == "receipt")
@@ -183,6 +184,7 @@
             showCreditCard = true;
         }
     }
+
     public async Task PlaceOrder()
     {
         if (ValidateForm())

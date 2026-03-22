@@ -204,6 +204,10 @@ namespace webshop2.Migrations
                     b.Property<string>("ImagePath")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Language")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("Pages")
                         .HasColumnType("int");
 
@@ -231,6 +235,7 @@ namespace webshop2.Migrations
                             Description = "A novel by F. Scott Fitzgerald",
                             ISBN = "123-4-56-789011-9",
                             ImagePath = "/img/the-great-gatsby.jpg",
+                            Language = "Deutsch",
                             Pages = 180,
                             Price = 10.99m,
                             PublicationDate = new DateTime(1925, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -243,6 +248,7 @@ namespace webshop2.Migrations
                             Description = "A book by Stephen Hawking",
                             ISBN = "234-5-67-890176-7",
                             ImagePath = "/img/ABriefHistoryOfTime.jpg",
+                            Language = "Deutsch",
                             Pages = 256,
                             Price = 15.99m,
                             PublicationDate = new DateTime(1988, 3, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -255,6 +261,7 @@ namespace webshop2.Migrations
                             Description = "Ein Roman von Max Mustermann",
                             ISBN = "234-5-65-890176-7",
                             ImagePath = "/img/DerNachbar.jpg",
+                            Language = "Deutsch",
                             Pages = 200,
                             Price = 12.99m,
                             PublicationDate = new DateTime(2020, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -267,6 +274,7 @@ namespace webshop2.Migrations
                             Description = "Ein Buch von Anna Beispiel",
                             ISBN = "234-5-67-896176-7",
                             ImagePath = "/img/geschichte-der-welt.jpg",
+                            Language = "Deutsch",
                             Pages = 300,
                             Price = 18.99m,
                             PublicationDate = new DateTime(2018, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
@@ -279,6 +287,7 @@ namespace webshop2.Migrations
                             Description = "Ein Buch von Sarah Beispiel",
                             ISBN = "234-5-67-860176-9",
                             ImagePath = "img/BookCoverDefault.jpg",
+                            Language = "Deutsch",
                             Pages = 250,
                             Price = 14.99m,
                             PublicationDate = new DateTime(2019, 10, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),

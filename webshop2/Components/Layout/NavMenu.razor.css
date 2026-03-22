@@ -31,6 +31,10 @@
             letter-spacing: 0.05em;
             text-transform: uppercase;
         }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
 }
 
 nav {
