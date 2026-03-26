@@ -5,9 +5,9 @@ using webshop2.Services.Accounts;
 using webshop2.Services.Addresses;
 using webshop2.Services.Books;
 using webshop2.Services.Cart;
+using webshop2.Services.OrderDetails;
 using webshop2.Services.Orders;
 using webshop2.Services.Session;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -30,6 +30,7 @@ builder.Services.AddScoped<IAddressService, AddressService>();
 builder.Services.AddScoped<IBookService, BookService>();
 builder.Services.AddScoped<ICartService, CartService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.AddScoped<IOrderDetailService, OrderDetailService>();
 builder.Services.AddScoped<SessionService>();
 
 builder.Services.AddHttpContextAccessor();

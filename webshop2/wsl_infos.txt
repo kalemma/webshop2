@@ -1,0 +1,33 @@
+﻿ANLEITUNG WSL UBUNTU DOCKER
+
+prüfen, ob wsl installiert ist: 
+	wsl --status
+
+ggf. wsl installieren:
+	wsl --install
+
+prüfen, was auf wsl installiert ist (ubuntu oder zb docker desktop):
+	cat /etc/os-release
+	
+ggf. ubuntu installieren:
+	wsl --install -d Ubuntu
+	
+ubuntu starten:
+	wsl -d Ubuntu
+	
+docker isntallieren:
+	sudo apt update && sudo apt upgrade -y
+	sudo apt install -y docker.io
+	sudo service docker start
+	sudo usermod -aG docker $USER
+	newgrp docker
+	
+Docker automatisch beim WSL-Start konfigurieren:
+	sudo nano /etc/wsl.conf
+	"[boot]
+	command = service docker start"
+	
+in VSC konfigurieren:
+	Ctrl+Shift+P → „Preferences: Open User Settings (JSON)"
+	"dev.containers.executeInWSL": true,
+	"dev.containers.dockerPath": "docker"

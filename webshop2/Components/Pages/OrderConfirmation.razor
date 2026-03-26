@@ -1,0 +1,83 @@
+﻿@page "/orderConfirmation/{id:int}"
+@using webshop2.Models
+@using webshop2.Services.OrderDetails
+@using webshop2.Services.Books
+@inject IOrderDetailService OrderDetailService
+@inject IBookService BookService
+@rendermode InteractiveServer
+
+
+<div class="page-wrap">
+    <h1 class="page-title">Vielen Dank für Ihre Bestellung!</h1>
+    <div class="checkout-layout">
+        <div class="form-section">
+            <h2>Rechnung Nr. @id </h2>
+            <p style="text-align: right;">Bookstore </p>
+            <p style="text-align: left">max mustermenn </p>
+            <p>msterstrasse 23, 9294 tstort</p>
+            <p>Kundennummer: 12</p>
+            <p>Rechnungsdatum: 12.12.2000</p>
+            <hr />
+            <div class="row">
+                <div class="col">
+                    <p>pos</p>
+                </div>
+                <div class="col">
+                    <p>Bezeichnung</p>
+                </div>
+                <div class="col">
+                    <p>Menge</p>
+                </div>
+                <div class="col">
+                    <p>€ / Stück</p>
+                </div>
+                <div class="col">
+                    <p>€ Gesamt</p>
+                </div>
+            </div>
+            <hr />
+            <!-- TODO FIX IT-->
+            @for (int item = 0; item < books.Count(); item++)
+            {
+                <div class="row">
+                    <div class="col">
+                        <p>@(item+1)</p>
+                    </div>
+                    <div class="col">
+                        <p>@books[item].Title</p>
+                    </div>
+                    <div class="col">
+                        <p>1</p>
+                    </div>
+                    <div class="col">
+                        <p>@books[item].Price</p>
+                    </div>
+                    <div class="col">
+                        <p>@books[item].Title</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<h3></h3>
+
+
+@code {
+    [Parameter]
+    public int id { get; set; }
+
+    List<OrderDetail> orderDetailItems = new List<OrderDetail>();
+    List<Book> books = new List<Book>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        orderDetailItems = await OrderDetailService.GetOrderDetailItems(id);
+        // store books in list to avoid multiple calls to bookservice in the foreach loop
+        for (int i = 0; i< orderDetailItems.Count; i++)
+        {
+            books.Add(await BookService.GetBookByIdAsync(orderDetailItems[i].BookId));
+        }
+    }
+
+}

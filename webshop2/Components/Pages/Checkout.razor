@@ -4,13 +4,18 @@
 @using webshop2.Services.Accounts
 @using webshop2.Services.Addresses
 @using webshop2.Services.Orders
+@using webshop2.Services.OrderDetails
 @inject ICartService CartService
 @inject IAccountService AccountService
 @inject IAddressService AddressService
 @inject IOrderService OrderService
+@inject IOrderDetailService OrderDetailService
+@inject NavigationManager navManager
+
 
 <div class="page-wrap">
     <h1 class="page-title">Kasse</h1>
+    <h1>@msg</h1>
     <div class="checkout-layout">
         <div>
 
@@ -211,7 +216,21 @@
                 AccountId = guestAcc.Id
             };
             await AddressService.AddAddressAsync(newAdress);
-        }   
+
+            // orderDetails
+            @foreach(var item in cartItems)
+            {
+                var newOrderDetail = new OrderDetail
+                {
+                    OrderId = newOrder.Id,
+                    BookId = item.BookId,
+                    Quantity = item.Quantity
+                };
+                await OrderDetailService.CreateOrderDetailAsync(newOrderDetail);
+            }
+
+            navManager.NavigateTo("/orderConfirmation/" + newOrder.Id);
+        }
     }
 
     /// <summary>
@@ -220,6 +239,7 @@
     /// <returns></returns>
     public bool ValidateForm()
     {
+        ok = true;
         // Kontaktdaten
         if (email == null || email == "")
         {
