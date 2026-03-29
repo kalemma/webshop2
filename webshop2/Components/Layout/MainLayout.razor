@@ -1,12 +1,19 @@
 ﻿@inherits LayoutComponentBase
 
-<div class="">
-    <NavMenu />
-    @Body
-</div>
+<div class="page">
+    <header class="top-row">
+        <nav class="navbar">
+            <a class="brand" href="/">BookShop</a>
+            <div class="nav-links">
+                <a href="/">Entdecken</a>
+                <a href="/cart" class="cart-link">
+                    Warenkorb
+                </a>
+            </div>
+        </nav>
+    </header>
 
-<div id="blazor-error-ui" data-nosnippet>
-    An unhandled error has occurred.
-    <a href="." class="reload">Reload</a>
-    <span class="dismiss">🗙</span>
+    <main class="content">
+        @Body
+    </main>
 </div>

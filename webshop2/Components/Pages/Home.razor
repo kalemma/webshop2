@@ -1,56 +1,47 @@
 ﻿@page "/"
 @using webshop2.Models
 @using webshop2.Services.Books
+@using webshop2.Services.Cart
 @inject IBookService BookService
+@inject ICartService CartService
 
 <PageTitle>Home</PageTitle>
 
-<div class="filter-bar">
-    <label>Genre</label>
-    <select>
-        <option value="">Alle</option>
-        <option>Roman</option>
-        <option>Sachbuch</option>
-        <option>Krimi</option>
-        <option>Lyrik</option>
-        <option>Kinder</option>
-    </select>
-    <label>Sortierung</label>
-    <select>
-        <option>Neuheiten</option>
-        <option>Preis aufsteigend</option>
-        <option>Preis absteigend</option>
-        <option>Beliebtheit</option>
-    </select>
-    <div class="search-wrap">
-        <input type="text" placeholder="Titel oder Autor suchen …">
-    </div>
-</div>
+@if (books == null)
+{
+    <div class="loading">Bücher werden geladen...</div>
+}
+else if (!books.Any())
+{
+    <div class="loading">Leider keine Bücher gefunden.</div>
+}
+else
+{
+    <div class="book-grid">
+        @foreach (var book in books)
+        {
+            <div class="book-card">
+                <a href="bookDetail/@book.Id">
 
-    <h2 class="section-title">Unser Sortiment</h2>
-    <div class="product-grid">
-
-    @foreach (var book in books)
-    {
-        // onclick navigate to book detail page with book id as parameter
-        <a href="bookDetail/@book.Id" class="product-card">
-            <div class="book-cover">
-                <div class="cover-placeholder">
-                    <img src="@book.ImagePath"/>
+                <div class="image-container">
+                    <img src="@book.ImagePath" alt="Cover von @book.Title" onerror="this.src='/img/BookCoverDefault.jpg'" />
                 </div>
+                <div class="book-info">
+                    <span class="category">@(book.Category?.Name ?? "Allgemein")</span>
+                    <h2>@book.Title</h2>
+                    <p class="author">
+                        @(book.Authors != null && book.Authors.Any() ? $"{book.Authors.First().FirstName} {book.Authors.First().LastName}" : "Unbekannter Autor")
+                    </p>
+                    <div class="book-footer">
+                        <span class="price">@book.Price.ToString("C")</span>
+                        <button class="btn-primary" @onclick="() => AddToCart(book)">+ Warenkorb</button>
+                    </div>
+                </div>
+                </a>
             </div>
-            <div class="card-body">
-                <h3>@book.Title</h3>
-                <div class="author">@(@book.Authors.Any() ? @book.Authors.First().FirstName + @book.Authors.First().LastName : "-")</div>
-                <span class="genre-tag">@book.Category.Name</span>
-            </div>
-            <div class="card-footer">
-                <span class="price">€ @book.Price</span>
-                <button class="add-btn">+ Warenkorb</button>
-            </div>
-        </a>
-    }
+        }
     </div>
+}
 
 @code{
     private List<Book> books = new List<Book>();
@@ -60,5 +51,10 @@
     {
         books = await BookService.GetAllBooksAsync();
         count = books.Count();
+    }
+
+    private async Task AddToCart(Book book)
+    {
+        await CartService.AddToCartAsync(book.Id, book.Title, book.Price);
     }
 }

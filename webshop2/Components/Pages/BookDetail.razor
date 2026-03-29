@@ -4,51 +4,54 @@
 @using webshop2.Services.Cart
 @inject IBookService BookService
 @inject ICartService CartService
-
+@inject NavigationManager NavigationManager
 @rendermode InteractiveServer
 
-<div class="product-page">
-    <div class="cover-box">
-    <a class="back-link" href="/">Zurück zum Sortiment</a>
-        <div class="cover-img">
-            <img class="img-self" src="@book.ImagePath"/>
+@if (book == null)
+{
+    <div class="loading">Buch wird geladen...</div>
+}
+else
+{
+    <div class="book-detail-container">
+        <button class="btn-back" @onclick="GoBack">← Zurück zur Übersicht</button>
+
+        <div class="detail-grid">
+            <div class="image-column">
+                <img src="@book.ImagePath" alt="@book.Title" onerror="this.src='/img/BookCoverDefault.jpg'" />
+            </div>
+
+            <div class="info-column">
+                <span class="category-badge">@(book.Category?.Name ?? "Allgemein")</span>
+                <h1 class="title">@book.Title</h1>
+                <p class="author">
+                    Von
+                    @(book.Authors != null && book.Authors.Any() ? $"{book.Authors.First().FirstName} {book.Authors.First().LastName}" : "Unbekannt")
+                </p>
+
+                <div class="price-section">
+                    <span class="price">@book.Price.ToString("C")</span>
+                </div>
+
+                <p class="description">@book.Description</p>
+
+                <div class="meta-info">
+                    <p><strong>ISBN:</strong> @book.ISBN</p>
+                    <p><strong>Seiten:</strong> @book.Pages</p>
+                    <p><strong>Sprache:</strong> @book.Language</p>
+                    <p><strong>Erschienen:</strong> @book.PublicationDate.ToShortDateString()</p>
+                </div>
+
+                <button class="btn-primary large" @onclick="AddToCart">In den Warenkorb</button>
+
+                @if (addedToCart)
+                {
+                    <div class="success-message">Erfolgreich zum Warenkorb hinzugefügt! <a href="/cart">Zum Warenkorb</a></div>
+                }
+            </div>
         </div>
     </div>
-
-    <div class="product-info">
-        <h1>@book.Title</h1>
-        <div class="by-author">@(@book.Authors.Any() ? "von " + @book.Authors.First().FirstName + @book.Authors.First().LastName : "-")</div>
-        
-        <div class="meta-chips">
-            <span class="chip category">@book.Category.Name</span>
-            <span class="chip">@book.Language</span>
-        </div>
-        <p class="desc">@book.Description</p>
-
-        <div class="properties">
-            <h3>Produkteigenschaften</h3>
-            <div class="prop-row">
-                <span class="label">Erscheinungsdatum</span>
-                <span class="value">@book.PublicationDate</span>
-            </div>
-            <div class="prop-row">
-                <span class="label">ISBN</span>
-                <span class="value">@book.ISBN</span>
-            </div>
-            <div class="prop-row">
-                <span class="label">Seiten</span>
-                <span class="value">@book.Pages</span>
-            </div>
-        </div>
-
-        <div class="buy-box">
-            <span class="big-price">€ @book.Price</span>
-            <button class="add-cart-big" @onclick="AddToCart">
-                In den Warenkorb
-            </button>
-        </div>
-    </div>
-</div>
+}
 
 
 @code {
@@ -56,6 +59,7 @@
     public int id { get; set; }
 
     public Book book;
+    private bool addedToCart = false;
 
     protected override async Task OnInitializedAsync()
     {
@@ -68,6 +72,18 @@
     /// <returns></returns>
     public async Task AddToCart()
     {
-        await CartService.AddToCartAsync(book.Id, book.Title, book.Price);
+        if (book != null)
+        {
+            await CartService.AddToCartAsync(book.Id, book.Title, book.Price);
+            addedToCart = true;
+
+            // Nachricht nach 3 Sekunden ausblenden
+            _ = Task.Delay(3000).ContinueWith(_ => { addedToCart = false; InvokeAsync(StateHasChanged); });
+        }
+    }
+
+    private void GoBack()
+    {
+        NavigationManager.NavigateTo("/");
     }
 }

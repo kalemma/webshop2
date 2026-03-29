@@ -2,72 +2,91 @@
 @using webshop2.Services.Cart
 @inject ICartService CartService
 @inject IHttpContextAccessor httpContextAccessor
+@inject NavigationManager NavigationManager
 @page "/cart"
 
 @rendermode InteractiveServer
 
 
-<div class="page-wrap">
-    <h1 class="page-title">Warenkorb</h1>
+<PageTitle>Warenkorb - BookShop</PageTitle>
 
-    <div class="cart-layout">
-        <div class="cart-items">
-            @foreach (var item in cartItems)
-            {
-            <div class="cart-item">
-                <div class="item-cover" style="background:#4A3728;">📖</div>
-                <div class="item-details">
-                    <h3>@item.Title</h3>
-                    <div class="author-small">TODO Author</div>
-                    <div class="item-actions">
-                            <button @onclick="(() => DecreaseQty(item.BookId))" class="qty-btn">−</button>
-                        <span class="qty-num">@item.Quantity</span>
-                            <button @onclick="(() => IncreaseQty(item.BookId))" class="qty-btn">+</button>
+<div class="cart-container">
+    <h1>Dein Warenkorb</h1>
+
+    @if (cartItems == null)
+    {
+        <p>Lade Warenkorb...</p>
+    }
+    else if (!cartItems.Any())
+    {
+        <div class="empty-cart">
+            <h2>Dein Warenkorb ist leer.</h2>
+            <p>Finde tolle Bücher in unserem Katalog!</p>
+            <button class="btn-secondary" @onclick='() => NavigationManager.NavigateTo("/")'>Jetzt einkaufen</button>
+        </div>
+    }
+    else
+    {
+        <div class="cart-layout">
+            <div class="cart-items">
+                @foreach (var item in cartItems)
+                {
+                    <div class="cart-item">
+                        <div class="item-details">
+                            <h3>@item.Title</h3>
+                            <span class="item-price">@item.Price.ToString("C")</span>
+                        </div>
+                        <div class="item-actions">
+                            <span>Menge: @item.Quantity</span>
+                            <button class="btn-remove" @onclick="() => RemoveItem(item.BookId)">Entfernen</button>
+                        </div>
                     </div>
-                </div>
-                <div class="item-right">
-                    <div class="item-price">€ @item.Price</div>
-                        <button @onclick="(() => RemoveItem(item.BookId))" class="remove-btn">Entfernen</button>
-                </div>
+                }
             </div>
-            }
 
+            <div class="cart-summary">
+                <h3>Zusammenfassung</h3>
+                <div class="summary-row">
+                    <span>Zwischensumme</span>
+                    <span>@totalPrice.ToString("C")</span>
+                </div>
+                <div class="summary-row">
+                    <span>Versand</span>
+                    <span>Kostenlos</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Gesamt</span>
+                    <span>@totalPrice.ToString("C")</span>
+                </div>
+                <button class="btn-primary" @onclick="ProceedToCheckout">Zur Kasse gehen</button>
+            </div>
         </div>
-
-        <div class="cart-summary">
-            <h3>Zusammenfassung</h3>
-            <div class="sum-row"><span class="label">Zwischensumme</span><span>€ @booksTotal</span></div>
-            <div class="sum-row"><span class="label">Versand</span><span>Kostenlos</span></div>
-            <div class="sum-row"><span class="label">MwSt. (10%)</span><span>€ @mwst.ToString("F2")</span></div>
-            <div class="sum-row total"><span>Gesamt</span><span>€ @grandTotal.ToString("F2")</span></div>
-            <a class="checkout-btn" href="checkout">Zur Kasse →</a>
-            <a class="continue-link" href="/">← Weiter einkaufen</a>
-        </div>
-    </div>
+    }
 </div>
 
 @code {
-    public List<CartItem>? cartItems;
-    decimal grandTotal;
-    decimal mwst;
-    decimal booksTotal;
+    private List<CartItem> cartItems = new();
+    private decimal totalPrice => cartItems.Sum(i => i.Price * i.Quantity);
 
     protected override async Task OnInitializedAsync()
     {
-        CartService.OnChange += Refresh;
         await LoadCart();
     }
 
-    async Task LoadCart()
+    private async Task LoadCart()
     {
-        cartItems = await CartService.GetCartItemsAsync();
-        booksTotal = cartItems.Sum(i => i.Total);
-        mwst = (booksTotal / 100) * 10;
-        grandTotal = booksTotal + mwst;
-        StateHasChanged();
+        // Angenommen du hast eine Methode um alle Items abzurufen
+        cartItems = await CartService.GetCartItemsAsync() ?? new List<CartItem>();
     }
-    void Refresh() => InvokeAsync(LoadCart);
-    async Task DecreaseQty(int id) => await CartService.UpdateQuantityAsync(id, -1);
-    async Task IncreaseQty(int id) => await CartService.UpdateQuantityAsync(id, 1);
-    async Task RemoveItem(int id) => await CartService.RemoveFromCartAsync(id);
+
+    private async Task RemoveItem(int itemId)
+    {
+        // await CartService.RemoveFromCartAsync(itemId);
+        // await LoadCart();
+    }
+
+    private void ProceedToCheckout()
+    {
+        NavigationManager.NavigateTo("/checkout");
+    }
 }

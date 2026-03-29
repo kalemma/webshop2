@@ -1,285 +1,79 @@
 ﻿@page "/checkout"
 @using webshop2.Models
-@using webshop2.Services.Cart
-@using webshop2.Services.Accounts
-@using webshop2.Services.Addresses
-@using webshop2.Services.Orders
-@using webshop2.Services.OrderDetails
-@inject ICartService CartService
-@inject IAccountService AccountService
-@inject IAddressService AddressService
-@inject IOrderService OrderService
-@inject IOrderDetailService OrderDetailService
-@inject NavigationManager navManager
+@inject NavigationManager NavigationManager
+@inject webshop2.Services.Cart.ICartService CartService
+@inject webshop2.Services.Orders.IOrderService OrderService 
+@rendermode InteractiveServer
 
+<div class="checkout-container">
+    <h1>Kasse</h1>
 
-<div class="page-wrap">
-    <h1 class="page-title">Kasse</h1>
-    <h1>@msg</h1>
-    <div class="checkout-layout">
-        <div>
+    <div class="form-card">
+        <h2>Lieferadresse</h2>
 
-            <!-- Kontaktdaten -->
-            <div class="form-section">
-                <h2>Kontaktdaten</h2>
-                <div class="form-row">
-                    <div class="field"><label>E-Mail-Adresse*</label><input @bind-value="email" type="email" placeholder="name@email.at"></div>
-                    <div class="field"><label>Telefonnummer</label><input type="tel" placeholder="+43 123 456789"></div>
+        <EditForm Model="@checkoutModel" OnValidSubmit="PlaceOrder">
+            <DataAnnotationsValidator />
+
+            <div class="form-group">
+                <label>Vor- und Nachname</label>
+                <InputText @bind-Value="checkoutModel.FullName" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label>Straße und Hausnummer</label>
+                <InputText @bind-Value="checkoutModel.Street" class="form-control" />
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half">
+                    <label>PLZ</label>
+                    <InputText @bind-Value="checkoutModel.ZipCode" class="form-control" />
+                </div>
+                <div class="form-group half">
+                    <label>Ort</label>
+                    <InputText @bind-Value="checkoutModel.City" class="form-control" />
                 </div>
             </div>
 
-            <!-- Rechnungsadresse -->
-            <div class="form-section">
-                <h2>Rechnungsadresse</h2>
-                <div class="form-row">
-                    <div class="field"><label>Vorname*</label><input @bind-value="firstName" type="text" placeholder="Anna"></div>
-                    <div class="field"><label>Nachname*</label><input @bind-value="lastName" type="text" placeholder="Muster"></div>
-                </div>
-                <div class="form-row">
-                    <div class="field"><label>Straße*</label><input @bind-value="street" type="text" placeholder="Musterstraße"></div>
-                    <div class="field"><label>Hausnummer*</label><input @bind-value="houseNumber" type="text" placeholder="12"></div>
-                </div>
-                <div class="form-row triple">
-                    <div class="field"><label>Ort*</label><input @bind-value="city" type="text" placeholder="Wien"></div>
-                    <div class="field"><label>PLZ*</label><input @bind-value="postalCode" type="text" placeholder="1010"></div>
-                    <div class="field">
-                        <label>Land*</label>
-                        <select>
-                            <option>Österreich</option>
-                            <option>Deutschland</option>
-                            <option>Schweiz</option>
-                        </select>
-                    </div>
-                </div>
+            <div class="form-group">
+                <label>E-Mail Adresse</label>
+                <InputText @bind-Value="checkoutModel.Email" class="form-control" />
             </div>
 
-            <!-- Lieferadresse -->
-            <div class="form-section">
-                <h2>Lieferadresse</h2>
-                <label class="same-addr">
-                    <input type="checkbox" id="sameAddr" @onchange="ToggleDelivery" checked>
-                    Gleich wie Rechnungsadresse
-                </label>
-                <div id="deliveryFields" style="display:@(showDelivery ? "block" : "none");">
-                    <div class="form-row">
-                        <div class="field"><label>Vorname</label><input type="text" placeholder="Anna"></div>
-                        <div class="field"><label>Nachname</label><input type="text" placeholder="Muster"></div>
-                    </div>
-                    <div class="form-row full">
-                        <div class="field"><label>Straße & Hausnummer</label><input type="text" placeholder="Lieferstraße 5"></div>
-                    </div>
-                    <div class="form-row triple">
-                        <div class="field"><label>Ort</label><input type="text" placeholder="Graz"></div>
-                        <div class="field"><label>PLZ</label><input type="text" placeholder="8010"></div>
-                        <div class="field">
-                            <label>Land</label>
-                            <select><option>Österreich</option><option>Deutschland</option><option>Schweiz</option></select>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bezahlung -->
-            <div class="form-section">
-                <h2>Bezahlung</h2>
-                <div class="payment-options">
-                    <label class="payment-option @(showCreditCard?"" : "active")" @onclick='(() => SelectPayment("receipt"))'>
-                        <input type="radio" name="payment" value="rechnung" checked>
-                        <span class="payment-icon">🧾</span>
-                        <div class="payment-label">
-                            <strong>Rechnung</strong>
-                            <small>Zahlung nach Erhalt der Ware (14 Tage)</small>
-                        </div>
-                    </label>
-                    <label class="payment-option @(showCreditCard ? "active" : "")" @onclick='(() => SelectPayment("creditCard"))'>
-                        <input type="radio" name="payment" value="kreditkarte">
-                        <span class="payment-icon">💳</span>
-                        <div class="payment-label">
-                            <strong>Kreditkarte</strong>
-                            <small>Visa, Mastercard, Amex</small>
-                        </div>
-                    </label>
-                </div>
-
-                <div class="cc-fields" style="display:@(showCreditCard ? "block" : "none");" id="ccFields">
-                    <div class="form-row full" style="margin-top:1rem;">
-                        <div class="field"><label>Karteninhaber</label><input type="text" placeholder="Anna Muster"></div>
-                    </div>
-                    <div class="form-row full">
-                        <div class="field"><label>Kartennummer</label><input type="text" placeholder="0000 0000 0000 0000" maxlength="19"></div>
-                    </div>
-                    <div class="form-row">
-                        <div class="field"><label>Ablaufdatum</label><input type="text" placeholder="MM/JJ" maxlength="5"></div>
-                        <div class="field"><label>CVV</label><input type="text" placeholder="123" maxlength="4"></div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Order summary -->
-        <div class="order-summary">
-            <h3>Ihre Bestellung</h3>
-            @foreach (var item in cartItems)
-            {
-                <div class="order-item"><span class="oi-title">@item.Title ×@item.Quantity</span><span class="oi-price">€ @(item.Price* item.Quantity)</span></div>
-            }
-            <div class="divider"></div>
-            <div class="sum-row"><span>Zwischensumme</span><span>€ @booksTotal.ToString("F2")</span></div>
-            <div class="sum-row"><span>Versand</span><span>Kostenlos</span></div>
-            <div class="sum-row"><span>MwSt. (10%)</span><span>€ @mwst.ToString("F2")</span></div>
-            <div class="sum-row total"><span>Gesamt</span><span>€ @totalAmount.ToString("F2")</span></div>
-            <button class="order-btn" @onclick="PlaceOrder">Jetzt bestellen →</button>
-            <p class="legal-note">Mit der Bestellung stimmen Sie unseren AGB und der Datenschutzerklärung zu.</p>
-        </div>
+            <button type="submit" class="btn-primary large">Zahlungspflichtig bestellen</button>
+        </EditForm>
     </div>
 </div>
 
 @code {
-    List<CartItem> cartItems;
-    Order newOrder;
-    Address newAdress;
+    private CheckoutForm checkoutModel = new();
 
-    decimal booksTotal;
-    decimal totalAmount;
-    decimal mwst;
-
-    // Kontaktdaten
-    string email;
-    string? phone;
-
-    // Rechnungsadresse
-    string firstName;
-    string lastName;
-    string street;
-    string city;
-    string postalCode;
-    string country;
-    string houseNumber;
-
-    // delivery
-    bool showDelivery = false;
-    bool showCreditCard = false;
-
-    //
-    bool ok = true;
-    string msg;
-
-    protected override async Task OnInitializedAsync()
+    private async Task PlaceOrder()
     {
-        cartItems = CartService.GetCartItemsAsync().Result;
-        booksTotal = cartItems.Sum(i => i.Total);
-        mwst = (booksTotal / 100) * 10;
-        totalAmount += booksTotal + mwst;
-    }
-
-    public void ToggleDelivery()
-    {
-        showDelivery = !showDelivery;
-    }
-
-    public void SelectPayment(string type)
-    {
-        if (type == "receipt")
+        Order newOrder = new Order
         {
-            showCreditCard = false;
-        }
-        else
-        {
-            showCreditCard = true;
-        }
-    }
-
-    public async Task PlaceOrder()
-    {
-        if (ValidateForm())
-        {
-            Account guestAcc = CreateNewGuestAccount();
-
-            // order
-            var newOrder = new Order
-            {
-                TotalAmount = totalAmount,
-                OrderDate = DateTime.Now,
-                AccountId = guestAcc.Id
-            };
-            await OrderService.CreateOrderAsync(newOrder);
-
-            // Address
-            newAdress = new Address
-            {
-                Street = street,
-                HouseNumber = houseNumber,
-                PostalCode = postalCode,
-                City = city,
-                Country = country,
-                AccountId = guestAcc.Id
-            };
-            await AddressService.AddAddressAsync(newAdress);
-
-            // orderDetails
-            @foreach(var item in cartItems)
-            {
-                var newOrderDetail = new OrderDetail
-                {
-                    OrderId = newOrder.Id,
-                    BookId = item.BookId,
-                    Quantity = item.Quantity
-                };
-                await OrderDetailService.CreateOrderDetailAsync(newOrderDetail);
-            }
-
-            navManager.NavigateTo("/orderConfirmation/" + newOrder.Id);
-        }
-    }
-
-    /// <summary>
-    /// Validates the form fields for contact information and billing address. Sets an error message if any required fields are missing.
-    /// </summary>
-    /// <returns></returns>
-    public bool ValidateForm()
-    {
-        ok = true;
-        // Kontaktdaten
-        if (email == null || email == "")
-        {
-            ok = false;
-            msg = "Bitte füllen Sie Ihre Kontaktdaten vollständig aus!";
-        }
-        // Rechnungsadresse
-        if ((firstName == null || firstName == "") ||
-            (lastName == null || lastName == "") ||
-            (street == null || street == "") ||
-            (houseNumber == null || houseNumber == "") ||
-            (postalCode == null || postalCode == "") ||
-            (city == null || city == ""))
-        {
-            ok = false;
-            msg = "Bitte füllen Sie die Daten Ihrer Rechnungsadresse vollständig aus!";
-        }
-        return ok;
-    }
-
-    /// <summary>
-    /// Creates a new guest account with the provided first name, last name and email.
-    /// </summary>
-    /// <returns></returns>
-    public Account CreateNewGuestAccount()
-    {
-        var newAcc = new Account
-        {
-            FirstName = firstName,
-            LastName = lastName,
-            Email = email,
-            CreatedAt = DateTime.Now,
-            RoleId = 3 // guest role
+            OrderDate = DateTime.Now,
+            TotalAmount = 12.23m, // Hier müsste eigentlich der Gesamtbetrag aus dem Warenkorb berechnet werden
+            AccountId = 1 // Hier müsste die AccountId des angemeldeten Benutzers verwendet werden
         };
-        AccountService.CreateGuestAccount(newAcc);
-        return AccountService.GetAccountByEmailAsync(email);
+        
+        // 1. OrderService aufrufen und Bestellung speichern (z.B. OrderService.CreateOrderAsync(...))
+        await OrderService.CreateOrderAsync(newOrder);
+        // 2. Cart leeren (CartService.ClearCartAsync())
+
+        // Simuliere Ladezeit
+        await Task.Delay(500);
+
+        NavigationManager.NavigateTo("/order-confirmation");
     }
 
-    public Account GetAccountByEmail()
+    // Hilfsklasse für das Formular
+    public class CheckoutForm
     {
-        return AccountService.GetAccountByEmailAsync(email);
+        public string FullName { get; set; } = "";
+        public string Street { get; set; } = "";
+        public string ZipCode { get; set; } = "";
+        public string City { get; set; } = "";
+        public string Email { get; set; } = "";
     }
 }

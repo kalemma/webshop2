@@ -1,259 +1,113 @@
-﻿.page-wrap {
+﻿.cart-container {
     max-width: 1000px;
     margin: 0 auto;
-    padding: 2rem;
 }
 
-.page-title {
-    font-family: 'Playfair Display', serif;
+h1 {
     font-size: 2rem;
     margin-bottom: 2rem;
+    color: #111827;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 4rem;
+    background: #ffffff;
+    border-radius: 12px;
 }
 
 .cart-layout {
     display: grid;
-    grid-template-columns: 1fr 320px;
+    grid-template-columns: 2fr 1fr;
     gap: 2rem;
-    align-items: start;
-}
-
-/* Items */
-.cart-items {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
 }
 
 .cart-item {
-    background: var(--light);
-    border: 1px solid var(--muted);
-    padding: 1.2rem;
-    display: grid;
-    grid-template-columns: 80px 1fr auto;
-    gap: 1rem;
-    align-items: center;
-    transition: background 0.15s;
-}
-
-    .cart-item:hover {
-        background: var(--cream);
-    }
-
-.item-cover {
-    width: 80px;
-    aspect-ratio: 2/3;
-    border-radius: 2px;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    font-size: 1.8rem;
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
 }
 
 .item-details h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.05rem;
-    margin-bottom: 0.2rem;
+    margin: 0 0 0.5rem 0;
+    font-size: 1.2rem;
 }
 
-.item-details .author-small {
-    color: var(--sepia);
-    font-size: 0.82rem;
-    margin-bottom: 0.6rem;
+.item-price {
+    font-weight: 600;
+    color: #4b5563;
 }
 
 .item-actions {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 1.5rem;
 }
 
-.qty-btn {
-    background: var(--muted);
+.btn-remove {
+    background: none;
     border: none;
-    width: 28px;
-    height: 28px;
-    border-radius: 2px;
+    color: #ef4444; /* Modernes Rot */
     cursor: pointer;
-    font-size: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.2s;
-}
-
-    .qty-btn:hover {
-        background: var(--sepia);
-        color: white;
-    }
-
-.qty-num {
-    width: 28px;
-    text-align: center;
-    font-size: 0.9rem;
     font-weight: 500;
 }
 
-.item-right {
-    text-align: right;
-}
-
-.item-price {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    margin-bottom: 0.5rem;
-}
-
-.remove-btn {
-    background: none;
-    border: none;
-    color: var(--sepia);
-    cursor: pointer;
-    font-size: 0.78rem;
-    text-decoration: underline;
-}
-
-    .remove-btn:hover {
-        color: var(--rust);
-    }
-
-/* Summary */
-.cart-summary {
-    background: var(--light);
-    border: 1px solid var(--muted);
-    border-radius: 3px;
-    padding: 1.5rem;
-    position: sticky;
-    top: 84px;
-}
-
-    .cart-summary h3 {
-        font-family: 'Playfair Display', serif;
-        font-size: 1.2rem;
-        margin-bottom: 1.2rem;
-        padding-bottom: 0.8rem;
-        border-bottom: 1px solid var(--muted);
-    }
-
-.sum-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.4rem 0;
-    font-size: 0.88rem;
-}
-
-    .sum-row.total {
-        font-family: 'Playfair Display', serif;
-        font-size: 1.2rem;
-        margin-top: 0.8rem;
-        padding-top: 0.8rem;
-        border-top: 1px solid var(--muted);
-        font-weight: 600;
-    }
-
-    .sum-row .label {
-        color: var(--sepia);
-    }
-
-.checkout-btn {
-    display: block;
-    width: 100%;
-    background: var(--rust);
-    color: white;
-    border: none;
-    padding: 1rem;
-    border-radius: 2px;
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 1rem;
-    letter-spacing: 0.04em;
-    margin-top: 1.5rem;
-    text-align: center;
-    text-decoration: none;
-    transition: background 0.2s;
-}
-
-    .checkout-btn:hover {
-        background: #9e4a2a;
-    }
-
-.continue-link {
-    display: block;
-    text-align: center;
-    margin-top: 0.8rem;
-    color: var(--rust);
-    text-decoration: none;
-    font-size: 0.85rem;
-}
-
-    .continue-link:hover {
+    .btn-remove:hover {
         text-decoration: underline;
     }
 
-.empty-cart {
-    text-align: center;
-    padding: 4rem 2rem;
-    color: var(--sepia);
+.cart-summary {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    height: fit-content;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
 }
 
-    .empty-cart .icon {
-        font-size: 4rem;
-        margin-bottom: 1rem;
-    }
-
-    .empty-cart h2 {
-        font-family: 'Playfair Display', serif;
-        margin-bottom: 0.5rem;
-    }
-
-@media (max-width: 768px) {
-    .nav-links {
-        display: none;
-    }
-
-    .hamburger {
-        display: flex;
-    }
-
-    .mobile-menu {
-        display: none;
-        position: fixed;
-        top: 64px;
-        left: 0;
-        right: 0;
-        background: var(--ink);
-        padding: 1.5rem 2rem;
-        z-index: 99;
-        flex-direction: column;
-        gap: 1.2rem;
-    }
-
-        .mobile-menu.open {
-            display: flex;
-        }
-
-        .mobile-menu a {
-            color: var(--muted);
-            text-decoration: none;
-            font-size: 1rem;
-            text-transform: uppercase;
-        }
-
-    .cart-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .cart-summary {
-        position: static;
-    }
-
-    .cart-item {
-        grid-template-columns: 60px 1fr;
-    }
-
-    .item-right {
-        grid-column: 1 / -1;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    color: #4b5563;
 }
+
+    .summary-row.total {
+        border-top: 1px solid #e5e7eb;
+        padding-top: 1rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 2rem;
+    }
+
+.btn-primary, .btn-secondary {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background-color: #111827;
+    color: white;
+}
+
+    .btn-primary:hover {
+        background-color: #374151;
+    }
+
+.btn-secondary {
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+    .btn-secondary:hover {
+        background-color: #e5e7eb;
+    }
