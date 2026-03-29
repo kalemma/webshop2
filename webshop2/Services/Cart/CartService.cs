@@ -1,6 +1,7 @@
 ﻿using webshop2.Data;
 using webshop2.Models;
 using webshop2.Services.Session;
+using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage;
 
 namespace webshop2.Services.Cart
 {
@@ -16,7 +17,8 @@ namespace webshop2.Services.Cart
             _context = context;
             _session = session;
         }
-        private string sessionId => _session.GetOrCreateSessionId();
+        
+        private string sessionId => _session.GetOrCreateSessionId(); 
 
         /// <summary>
         /// inheritdoc
@@ -24,6 +26,7 @@ namespace webshop2.Services.Cart
         /// <returns></returns>
         public async Task<List<CartItem>> GetCartItemsAsync()
         {
+
             return _context.CartItems.Where(c => c.SessionId == sessionId).ToList();
         }
 

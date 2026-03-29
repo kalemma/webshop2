@@ -1,4 +1,6 @@
-﻿namespace webshop2.Services.Session
+﻿//using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage;
+
+namespace webshop2.Services.Session
 {
     public class SessionService
     {
@@ -26,5 +28,11 @@
             });
             return newId;
         }
+
+        /* public async string GetOrCreateProtectedSessionStorage()
+        {
+            await ProtectedBrowserStorage.
+            // ?? https://learn.microsoft.com/en-us/answers/questions/1112300/sessions-in-blazor-asp-net-app
+        }*/
     }
 }
