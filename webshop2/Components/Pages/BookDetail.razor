@@ -1,84 +1,97 @@
-﻿@page "/bookDetail/{id:int}"
+﻿@page "/product/{Id:int}"
 @using webshop2.Models
 @using webshop2.Services.Books
 @using webshop2.Services.Cart
 @inject IBookService BookService
 @inject ICartService CartService
 @inject NavigationManager NavigationManager
-@rendermode InteractiveServer
 
 @if (book == null)
 {
-    <div class="loading">Buch wird geladen...</div>
+    <p><em>Lade Produktdetails...</em></p>
 }
 else
 {
-    <div class="book-detail-container">
-        <button class="btn-back" @onclick="GoBack">← Zurück zur Übersicht</button>
+    <PageTitle>@book.Title - Webshop</PageTitle>
 
-        <div class="detail-grid">
-            <div class="image-column">
-                <img src="@book.ImagePath" alt="@book.Title" onerror="this.src='/img/BookCoverDefault.jpg'" />
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Produkte</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@book.Title</li>
+        </ol>
+    </nav>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="row g-0">
+            <div class="col-md-5 p-4 bg-white text-center">
+                <img src="@(string.IsNullOrEmpty(book.ImagePath) ? "/img/placeholder.jpg" : book.ImagePath)"
+                     class="img-fluid rounded detail-image" alt="@book.Title">
             </div>
+            <div class="col-md-7 p-5 bg-light">
+                <div class="badge bg-secondary mb-2">@book.Category?.Name</div>
+                <h1 class="display-5 fw-bold mb-3">@book.Title</h1>
 
-            <div class="info-column">
-                <span class="category-badge">@(book.Category?.Name ?? "Allgemein")</span>
-                <h1 class="title">@book.Title</h1>
-                <p class="author">
-                    Von
-                    @(book.Authors != null && book.Authors.Any() ? $"{book.Authors.First().FirstName} {book.Authors.First().LastName}" : "Unbekannt")
-                </p>
-
-                <div class="price-section">
-                    <span class="price">@book.Price.ToString("C")</span>
-                </div>
-
-                <p class="description">@book.Description</p>
-
-                <div class="meta-info">
-                    <p><strong>ISBN:</strong> @book.ISBN</p>
-                    <p><strong>Seiten:</strong> @book.Pages</p>
-                    <p><strong>Sprache:</strong> @book.Language</p>
-                    <p><strong>Erschienen:</strong> @book.PublicationDate.ToShortDateString()</p>
-                </div>
-
-                <button class="btn-primary large" @onclick="AddToCart">In den Warenkorb</button>
-
-                @if (addedToCart)
+                @if (book.Authors != null && book.Authors.Any())
                 {
-                    <div class="success-message">Erfolgreich zum Warenkorb hinzugefügt! <a href="/cart">Zum Warenkorb</a></div>
+                    <p class="text-muted fs-5 mb-4">
+                        Von: @string.Join(", ", book.Authors.Select(a => $"{a.FirstName} {a.LastName}"))
+                    </p>
+                }
+
+                <h2 class="text-primary fw-bold mb-4">@book.Price.ToString("C")</h2>
+
+                <p class="lead mb-4">@book.Description</p>
+
+                <ul class="list-unstyled mb-5 text-muted">
+                    <li><strong>Seiten:</strong> @book.Pages</li>
+                    <li><strong>Sprache:</strong> @book.Language</li>
+                    <li><strong>ISBN:</strong> @book.ISBN</li>
+                </ul>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                    <button class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-sm add-to-cart-btn" @onclick="AddToCart">
+                        <i class="bi bi-cart-plus me-2"></i> In den Warenkorb
+                    </button>
+                    <button class="btn btn-outline-secondary btn-lg px-4 py-3 rounded-pill" @onclick="GoBack">
+                        Zurück
+                    </button>
+                </div>
+
+                @if (showSuccessMessage)
+                {
+                    <div class="alert alert-success mt-4 rounded-pill text-center fade-in">
+                        Produkt wurde zum Warenkorb hinzugefügt!
+                    </div>
                 }
             </div>
         </div>
     </div>
 }
 
-
 @code {
     [Parameter]
-    public int id { get; set; }
+    public int Id { get; set; }
 
-    public Book book;
-    private bool addedToCart = false;
+    private Book? book;
+    private bool showSuccessMessage = false;
 
     protected override async Task OnInitializedAsync()
     {
-        book = await BookService.GetBookByIdAsync(id);
+        book = await BookService.GetBookByIdAsync(Id);
     }
 
-    /// <summary>
-    /// Calls CartService AddToCartAsync function to add current item to cart.
-    /// </summary>
-    /// <returns></returns>
-    public async Task AddToCart()
+    private async Task AddToCart()
     {
         if (book != null)
         {
             await CartService.AddToCartAsync(book.Id, book.Title, book.Price);
-            addedToCart = true;
+            showSuccessMessage = true;
+            StateHasChanged();
 
             // Nachricht nach 3 Sekunden ausblenden
-            _ = Task.Delay(3000).ContinueWith(_ => { addedToCart = false; InvokeAsync(StateHasChanged); });
+            await Task.Delay(3000);
+            showSuccessMessage = false;
+            StateHasChanged();
         }
     }
 

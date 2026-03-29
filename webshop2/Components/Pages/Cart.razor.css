@@ -1,113 +1,12 @@
-﻿.cart-container {
-    max-width: 1000px;
+﻿.input-group {
+    max-width: 120px;
     margin: 0 auto;
 }
 
-h1 {
-    font-size: 2rem;
-    margin-bottom: 2rem;
-    color: #111827;
+.table > :not(caption) > * > * {
+    background-color: transparent;
 }
 
-.empty-cart {
-    text-align: center;
-    padding: 4rem;
-    background: #ffffff;
-    border-radius: 12px;
+.btn-link:hover {
+    color: #dc3545 !important;
 }
-
-.cart-layout {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 2rem;
-}
-
-.cart-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #ffffff;
-    padding: 1.5rem;
-    border-radius: 12px;
-    margin-bottom: 1rem;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-}
-
-.item-details h3 {
-    margin: 0 0 0.5rem 0;
-    font-size: 1.2rem;
-}
-
-.item-price {
-    font-weight: 600;
-    color: #4b5563;
-}
-
-.item-actions {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-}
-
-.btn-remove {
-    background: none;
-    border: none;
-    color: #ef4444; /* Modernes Rot */
-    cursor: pointer;
-    font-weight: 500;
-}
-
-    .btn-remove:hover {
-        text-decoration: underline;
-    }
-
-.cart-summary {
-    background: #ffffff;
-    padding: 2rem;
-    border-radius: 12px;
-    height: fit-content;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-}
-
-.summary-row {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 1rem;
-    color: #4b5563;
-}
-
-    .summary-row.total {
-        border-top: 1px solid #e5e7eb;
-        padding-top: 1rem;
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: #111827;
-        margin-bottom: 2rem;
-    }
-
-.btn-primary, .btn-secondary {
-    width: 100%;
-    padding: 1rem;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    border: none;
-}
-
-.btn-primary {
-    background-color: #111827;
-    color: white;
-}
-
-    .btn-primary:hover {
-        background-color: #374151;
-    }
-
-.btn-secondary {
-    background-color: #f3f4f6;
-    color: #111827;
-}
-
-    .btn-secondary:hover {
-        background-color: #e5e7eb;
-    }

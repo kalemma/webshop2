@@ -1,92 +1,132 @@
-﻿@using webshop2.Models
+﻿@page "/cart"
+@using webshop2.Models
 @using webshop2.Services.Cart
 @inject ICartService CartService
-@inject IHttpContextAccessor httpContextAccessor
 @inject NavigationManager NavigationManager
-@page "/cart"
 
-@rendermode InteractiveServer
+<PageTitle>Warenkorb - Webshop</PageTitle>
 
+<h2 class="fw-bold mb-4">Dein Warenkorb</h2>
 
-<PageTitle>Warenkorb - BookShop</PageTitle>
-
-<div class="cart-container">
-    <h1>Dein Warenkorb</h1>
-
-    @if (cartItems == null)
-    {
-        <p>Lade Warenkorb...</p>
-    }
-    else if (!cartItems.Any())
-    {
-        <div class="empty-cart">
-            <h2>Dein Warenkorb ist leer.</h2>
-            <p>Finde tolle Bücher in unserem Katalog!</p>
-            <button class="btn-secondary" @onclick='() => NavigationManager.NavigateTo("/")'>Jetzt einkaufen</button>
-        </div>
-    }
-    else
-    {
-        <div class="cart-layout">
-            <div class="cart-items">
-                @foreach (var item in cartItems)
-                {
-                    <div class="cart-item">
-                        <div class="item-details">
-                            <h3>@item.Title</h3>
-                            <span class="item-price">@item.Price.ToString("C")</span>
-                        </div>
-                        <div class="item-actions">
-                            <span>Menge: @item.Quantity</span>
-                            <button class="btn-remove" @onclick="() => RemoveItem(item.BookId)">Entfernen</button>
-                        </div>
+@if (cartItems == null)
+{
+    <p><em>Lade Warenkorb...</em></p>
+}
+else if (!cartItems.Any())
+{
+    <div class="text-center py-5 bg-white shadow-sm rounded-4">
+        <i class="bi bi-cart-x display-1 text-muted mb-3"></i>
+        <h3>Dein Warenkorb ist leer</h3>
+        <p class="text-muted">Entdecke unsere Produkte und fülle deinen Warenkorb.</p>
+        <a href="/" class="btn btn-primary rounded-pill mt-3 px-4">Zu den Produkten</a>
+    </div>
+}
+else
+{
+    <div class="row">
+        <div class="col-lg-8 mb-4">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <div class="table-responsive">
+                        <table class="table table-borderless align-middle mb-0">
+                            <thead class="text-muted border-bottom">
+                                <tr>
+                                    <th scope="col" class="pb-3">Produkt</th>
+                                    <th scope="col" class="pb-3 text-center">Menge</th>
+                                    <th scope="col" class="pb-3 text-end">Preis</th>
+                                    <th scope="col" class="pb-3 text-end">Aktion</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in cartItems)
+                                {
+                                    <tr class="border-bottom">
+                                        <td class="py-3 fw-bold">@item.Title</td>
+                                        <td class="py-3 text-center">
+                                            <div class="input-group input-group-sm w-auto justify-content-center">
+                                                <button class="btn btn-outline-secondary" @onclick="() => UpdateQuantity(item.BookId, -1)">-</button>
+                                                <span class="input-group-text bg-white px-3">@item.Quantity</span>
+                                                <button class="btn btn-outline-secondary" @onclick="() => UpdateQuantity(item.BookId, 1)">+</button>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 text-end fw-semibold">@item.Total.ToString("C")</td>
+                                        <td class="py-3 text-end">
+                                            <button class="btn btn-link text-danger p-0" @onclick="() => RemoveItem(item.BookId)">
+                                                <i class="bi bi-trash fs-5"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
                     </div>
-                }
-            </div>
-
-            <div class="cart-summary">
-                <h3>Zusammenfassung</h3>
-                <div class="summary-row">
-                    <span>Zwischensumme</span>
-                    <span>@totalPrice.ToString("C")</span>
                 </div>
-                <div class="summary-row">
-                    <span>Versand</span>
-                    <span>Kostenlos</span>
-                </div>
-                <div class="summary-row total">
-                    <span>Gesamt</span>
-                    <span>@totalPrice.ToString("C")</span>
-                </div>
-                <button class="btn-primary" @onclick="ProceedToCheckout">Zur Kasse gehen</button>
             </div>
         </div>
-    }
-</div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-primary text-white">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-4">Zusammenfassung</h4>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>Zwischensumme</span>
+                        <span>@cartItems.Sum(i => i.Total).ToString("C")</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>Versandkosten</span>
+                        <span>Kostenlos</span>
+                    </div>
+
+                    <hr class="border-white opacity-50">
+
+                    <div class="d-flex justify-content-between mb-4 fs-4 fw-bold">
+                        <span>Gesamt</span>
+                        <span>@cartItems.Sum(i => i.Total).ToString("C")</span>
+                    </div>
+
+                    <button class="btn btn-light btn-lg w-100 rounded-pill fw-bold text-primary" @onclick="ProceedToCheckout">
+                        Zur Kasse gehen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
 
 @code {
-    private List<CartItem> cartItems = new();
-    private decimal totalPrice => cartItems.Sum(i => i.Price * i.Quantity);
+    private List<CartItem>? cartItems;
 
     protected override async Task OnInitializedAsync()
     {
         await LoadCart();
+        CartService.OnChange += StateHasChanged;
     }
 
     private async Task LoadCart()
     {
-        // Angenommen du hast eine Methode um alle Items abzurufen
-        cartItems = await CartService.GetCartItemsAsync() ?? new List<CartItem>();
+        cartItems = await CartService.GetCartItemsAsync();
     }
 
-    private async Task RemoveItem(int itemId)
+    private async Task UpdateQuantity(int bookId, int change)
     {
-        // await CartService.RemoveFromCartAsync(itemId);
-        // await LoadCart();
+        await CartService.UpdateQuantityAsync(bookId, change);
+        await LoadCart();
+    }
+
+    private async Task RemoveItem(int bookId)
+    {
+        await CartService.RemoveFromCartAsync(bookId);
+        await LoadCart();
     }
 
     private void ProceedToCheckout()
     {
         NavigationManager.NavigateTo("/checkout");
+    }
+
+    public void Dispose()
+    {
+        CartService.OnChange -= StateHasChanged;
     }
 }

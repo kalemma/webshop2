@@ -1,19 +1,23 @@
 ﻿@inherits LayoutComponentBase
 
 <div class="page">
-    <header class="top-row">
-        <nav class="navbar">
-            <a class="brand" href="/">BookShop</a>
-            <div class="nav-links">
-                <a href="/">Entdecken</a>
-                <a href="/cart" class="cart-link">
-                    Warenkorb
-                </a>
-            </div>
-        </nav>
-    </header>
+    <NavMenu />
 
-    <main class="content">
-        @Body
+    <main>
+        <div class="container py-4">
+            @Body
+        </div>
     </main>
+
+    <footer class="text-center py-4 text-muted mt-5 border-top">
+        <div class="container">
+            &copy; @DateTime.Now.Year - Mein Webshop. Alle Rechte vorbehalten.
+        </div>
+    </footer>
+</div>
+
+<div id="blazor-error-ui">
+    Ein unerwarteter Fehler ist aufgetreten.
+    <a href="" class="reload">Neu laden</a>
+    <a class="dismiss">🗙</a>
 </div>
